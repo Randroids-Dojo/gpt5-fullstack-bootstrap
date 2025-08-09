@@ -1,0 +1,18 @@
+version: "3.9"
+services:
+  backend:
+    image: ${ACR_NAME}.azurecr.io/hello-monolith/backend:${IMAGE_TAG}
+    environment:
+      DATABASE_URL: ${DATABASE_URL}
+      REDIS_URL: ${REDIS_URL}
+      AUTH_ISSUER: ${AUTH_ISSUER}
+      AUTH_AUDIENCE: ${AUTH_AUDIENCE}
+      CORS_ORIGINS: ${CORS_ORIGINS}
+      LOG_LEVEL: info
+    ports:
+      - "8000:8000"
+
+  frontend:
+    image: ${ACR_NAME}.azurecr.io/hello-monolith/frontend:${IMAGE_TAG}
+    ports:
+      - "80:80"
